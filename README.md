@@ -7,6 +7,9 @@ A one-page CV in LaTeX. The same content builds two PDFs:
 | `pastel` (default) | `build/main.pdf` | People: two columns, with colours |
 | `ats` | `build/main-ats.pdf` | Applicant tracking systems: one plain column |
 
+See an example of each: [pastel](https://github.com/leandroasaservice/my-cv-template/releases/latest/download/cv_jane_doe.pdf) and
+[ats](https://github.com/leandroasaservice/my-cv-template/releases/latest/download/cv_jane_doe-ats.pdf).
+
 All the data in this repo is invented: the person, the employers, the certificates and the links.
 
 ## Start
