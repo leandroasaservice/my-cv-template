@@ -1,0 +1,16 @@
+% One CV, two layouts, with the same text:
+%   pastel  two columns with colours, for people. The default.
+%   ats     one plain column, for applicant tracking systems.
+%
+% Choose one when building: `task build LAYOUT=ats`, or `CV_LAYOUT=ats latexmk`.
+%
+% The text lives in content/. Each layout has its look in style/<layout>cv.cls, and the
+% order of its sections in layouts/<layout>.tex.
+
+\providecommand{\cvlayout}{pastel} % .latexmkrc sets this from CV_LAYOUT
+
+\documentclass{\cvlayout cv} % chktex 1
+
+\begin{document}
+\input{layouts/\cvlayout}
+\end{document}

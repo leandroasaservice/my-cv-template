@@ -1,0 +1,14 @@
+# TeX Live packages that the workflow installs. If a build on GitHub says that a .sty
+# or .fd file is not found, add its package here. This finds the name:
+#   tlmgr search --global --file /NAME.sty
+scheme-basic latexmk chktex
+
+# Fonts
+chivo raleway tex-gyre fontawesome cm-super initials
+figureversions fontaxes fontname ly1 mweights
+
+# Layout and drawing
+enumitem float paracol pgf smartdiagram tikz-3dplot titlesec xcolor
+
+# Input encoding utf8x, and helpers
+ucs xkeyval xstring

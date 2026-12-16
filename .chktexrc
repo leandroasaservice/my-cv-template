@@ -1,0 +1,7 @@
+# ChkTeX settings, used by `task lint` and by LaTeX Workshop.
+
+# Skip \cert rows: their links are full of hyphens that look like wrong dashes.
+WipeArg
+{
+  \cert:{}{}{}
+}

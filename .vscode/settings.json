@@ -1,0 +1,36 @@
+{
+  // Build with .latexmkrc, so VS Code and the terminal produce the same PDF.
+  "latex-workshop.latex.recipe.default": "latexmk (latexmkrc)",
+  "latex-workshop.latex.outDir": "%DIR%/build",
+  // main.tex picks the layout with a macro, which the extension cannot follow.
+  "latex-workshop.latex.search.rootFiles.include": ["main.tex"],
+
+  // ChkTeX reads .chktexrc. `task lint` uses the same options.
+  "latex-workshop.linting.chktex.enabled": true,
+  "latex-workshop.linting.chktex.exec.args": ["-wall", "-n22", "-n30", "-e16", "-q"],
+  // Avoid running ChkTeX twice through the "LaTeX" extension.
+  "latex.linter.enabled": false,
+
+  // Spelling and grammar, checked offline by LTeX+. `task spell` reads these settings
+  // too. Keep each comment on its own line, or `task spell` cannot read this file.
+  "ltex.enabled": ["latex"],
+  "ltex.language": "en-US",
+  // Words that are not in the dictionary, such as employers and products.
+  "ltex.dictionary": {
+    "en-US": ["Globex", "Initech"]
+  },
+  // Save words and rules added through VS Code's quick fixes in this file, where
+  // `task spell` can read them, not in separate files.
+  "ltex.configurationTarget": {
+    "dictionary": "workspaceFolder",
+    "disabledRules": "workspaceFolder",
+    "hiddenFalsePositives": "workspaceFolder"
+  },
+  "ltex.latex.commands": {
+    // Headings are split in two for the colour ("Sho" + "rt Résumé").
+    "\\cvheading{}{}{}": "ignore",
+    "\\fancysection{}{}{}": "ignore",
+    "\\headersymbols{}": "ignore",
+    "\\pictofraction{}{}{}{}{}{}": "ignore"
+  }
+}

@@ -1,0 +1,22 @@
+% EDUCATION: formal education only, with the highest degree first. In both layouts.
+%
+% What to write:
+%   - Degrees from a university, college or technical school: PhD, master's, bachelor's,
+%     associate or technical degrees. Add high school only if you have nothing after it.
+%   - A degree that you have not finished, with the year that you expect to finish it.
+%   - One to three points that help with the job: your thesis, research, teaching, awards. With
+%     years of experience, the degree is enough.
+% What to leave out: online courses, bootcamps and certifications. They go in certificates.tex.
+%
+% How: \cvdegree{year}{subject}{degree}{school}{points}
+%   The year is when you finished. Repeat \cvdegree for each degree.
+\cvheading{Deg}{rees}{Education}
+\begin{cvdegrees}
+\cvdegree{2018}{Software Engineering}{Master's}{Example Institute}{%
+\point{Studied part-time while working, with a focus on testing large systems.}
+}
+\cvdegree{2015}{Computer Science}{Bachelor's}{Example University}{%
+\point{Organized the yearly programming contest and taught an introductory course for new students.}
+\point{In my \href{https://example.com/thesis.pdf}{thesis}, I compared three methods to plan the shortest delivery route for a fleet of bicycles.}
+}
+\end{cvdegrees}

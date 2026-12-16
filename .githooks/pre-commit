@@ -1,0 +1,24 @@
+#!/bin/sh
+# Run `task check` on exactly what is being committed, not on the working folder.
+# Also run `task spell`, which is slower, if the text or the spelling settings changed.
+# Turn it on once per clone with `task setup`.
+set -eu
+
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
+
+git checkout-index --all --prefix="$tmp/"
+
+if ! task --dir "$tmp" check >"$tmp/check.log" 2>&1; then
+    grep -E '^Warning|^\./.*:[0-9]+:|^The CV' "$tmp/check.log" || tail -n 20 "$tmp/check.log"
+    echo "Commit stopped: task check failed."
+    exit 1
+fi
+
+if ! git diff --cached --quiet -- content .vscode/settings.json; then
+    if ! task --dir "$tmp" spell >"$tmp/spell.log" 2>&1; then
+        cat "$tmp/spell.log"
+        echo "Commit stopped: task spell failed."
+        exit 1
+    fi
+fi

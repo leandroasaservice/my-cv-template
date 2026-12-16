@@ -1,0 +1,76 @@
+# Run `task` to list the commands. Needs Task (brew install go-task), TeX Live,
+# and LTeX+ (brew install ltex-ls-plus) for the spelling check.
+version: "3"
+
+tasks:
+  default:
+    silent: true
+    cmd: task --list
+
+  setup:
+    desc: Turn on the pre-commit hook (once per clone)
+    cmd: git config core.hooksPath .githooks
+
+  build:
+    desc: Lint, spell-check, then build build/main.pdf, or build/main-ats.pdf with LAYOUT=ats
+    cmds:
+      - task: lint
+      - task: spell
+      - task: pdf
+
+  # Only the LaTeX step. `check` uses it so that commits and GitHub can run the
+  # slower spelling check separately.
+  pdf:
+    internal: true
+    cmd: latexmk
+    env:
+      CV_LAYOUT: '{{.LAYOUT | default "pastel"}}'
+
+  lint:
+    desc: Check the LaTeX with ChkTeX
+    # Same options as .vscode/settings.json.
+    cmd: chktex -wall -n22 -n30 -e16 -q -v1 -I0 -l .chktexrc main.tex layouts/*.tex content/*.tex
+
+  check:
+    desc: Lint, build both layouts, and confirm each is one page
+    cmds:
+      - task: lint
+      - task: pdf
+        vars: { LAYOUT: pastel }
+      - task: pdf
+        vars: { LAYOUT: ats }
+      - cmd: |
+          for name in main main-ats; do
+            if ! grep -q '(1 page,' "build/$name.log"; then
+              echo "The CV in build/$name.pdf is not exactly one page."
+              exit 1
+            fi
+          done
+          echo "OK: lint passed, both layouts built, one page each."
+        silent: true
+
+  spell:
+    desc: Check the spelling and grammar of content/ with LTeX+
+    cmd: ./scripts/spell.sh
+
+  clean:
+    desc: Delete the build output
+    cmd: rm -rf build
+
+  release:
+    desc: Check, spell-check, tag, and push the tag (GitHub publishes the PDFs if you turned it on)
+    summary: |
+      Check the CV and its spelling, tag the current commit, and push the tag.
+      GitHub then checks the CV again. If you turned on publishing, which is only for private
+      repos, it also publishes the PDFs as a release, with MSG as the notes. See README.md.
+
+      In a public repo, everyone can read VERSION and MSG: do not name companies in them.
+
+      task release VERSION=v2027.01 MSG="What changed"
+      task release VERSION=v2027.01-acme MSG="Sent to Acme 2027-01-15. Role: ..."
+    requires:
+      vars: [VERSION, MSG]
+    env:
+      CV_VERSION: "{{.VERSION}}"
+      CV_MSG: "{{.MSG}}"
+    cmd: ./scripts/release.sh

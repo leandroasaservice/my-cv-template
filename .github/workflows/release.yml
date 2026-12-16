@@ -1,0 +1,65 @@
+# Run the checks on a version tag. Runs after `task release`.
+#
+# PRIVATE REPO ONLY: publishing the CV is turned off in this public template. A release in a
+# public repo shows everyone your PDFs (with your phone number and email) and the tag's
+# message (which may say where you applied). To turn it on, in a PRIVATE repo:
+#   1. In check.yml, uncomment the step "Save the PDFs".
+#   2. In this file, uncomment the job "publish". Remove only the first "# " of each line.
+#   3. In that job, replace jane_doe with your name.
+# Once it is on, it also runs after a release with a new tag is published on GitHub.
+name: Release
+
+on:
+  push:
+    tags: ["v[0-9][0-9][0-9][0-9].[0-9][0-9]*"]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    uses: ./.github/workflows/check.yml
+
+# --- PRIVATE REPO ONLY: start ---
+#   # Build the CV from a version tag and publish the PDFs on its GitHub Release.
+#   publish:
+#     needs: check
+#     runs-on: ubuntu-24.04
+#     timeout-minutes: 5
+#     permissions:
+#       contents: write
+#     env:
+#       GH_TOKEN: ${{ github.token }}
+#       GH_REPO: ${{ github.repository }}
+#       VERSION: ${{ github.ref_name }}
+#     steps:
+#       - name: Download the PDFs
+#         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+#         with:
+#           name: cv
+
+#       # Safe to run again: if the release exists, only its PDFs are replaced.
+#       - name: Publish the PDFs
+#         run: |
+#           # Name the PDFs after the version, without the company part, because recruiters
+#           # see it: v2027.01.1-acme gives cv_jane_doe-v2027-01-1.pdf, and
+#           # cv_jane_doe-v2027-01-1-ats.pdf for the ats layout.
+#           name="cv_jane_doe-$(echo "${VERSION%%-*}" | tr . -)"
+#           mv main.pdf "$name.pdf"
+#           mv main-ats.pdf "$name-ats.pdf"
+
+#           if gh release view "$VERSION" >/dev/null 2>&1; then
+#             gh release upload "$VERSION" "$name.pdf" "$name-ats.pdf" --clobber
+#             exit
+#           fi
+
+#           # The notes are the tag's message. A tag made without -a or -m has none.
+#           notes=""
+#           read -r type sha < <(gh api "repos/$GH_REPO/git/ref/tags/$VERSION" \
+#             --jq '.object.type + " " + .object.sha')
+#           if [ "$type" = tag ]; then
+#             notes=$(gh api "repos/$GH_REPO/git/tags/$sha" --jq .message)
+#           fi
+#           gh release create "$VERSION" "$name.pdf" "$name-ats.pdf" --verify-tag \
+#             --title "$VERSION" --notes "$notes"
+# --- PRIVATE REPO ONLY: end ---

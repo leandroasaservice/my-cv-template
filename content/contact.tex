@@ -1,0 +1,29 @@
+% CONTACT: who you are and how to reach you. In both layouts.
+%
+% Everything in content/ is mock data: the person, the employers and the links are invented.
+%
+% What to write:
+%   - The job title that you want, in the words that job ads use.
+%   - An email address that looks professional, and a phone number with the country code.
+%   - Your city and country. Nobody needs your full address at this stage.
+%   - One or two profiles that you keep up to date: LinkedIn, GitHub, a portfolio, ORCID.
+% What to leave out: ID numbers. Also your photo, age and marital status, unless employers in
+% your country expect them.
+%
+% How: do not use a comma inside an item of \headersymbols, because commas separate the items.
+\headername{Jane}{Doe}
+
+\jobdescription{Senior Software Engineer}
+
+\getgreyishblackfont{}
+
+{
+\small
+\headersymbols{,
+ \faAt/\protect\url{jane.doe@example.com},
+ \faMapMarker/Springfield (USA),
+ \faPhone/ (+1) 202-555-0143,% chktex 8
+ \faLinkedin/\cvprofile{https://www.linkedin.com/in/jane-doe-example/}{jane-doe-example},
+ \faGithub/\cvprofile{https://github.com/jane-doe-example}{jane-doe-example}
+ }
+}

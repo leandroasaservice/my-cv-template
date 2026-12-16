@@ -1,0 +1,21 @@
+% LANGUAGES: the languages that you speak, besides the language of this CV. Only in the pastel
+% layout: make the same change in ats-additional.tex.
+%
+% What to write:
+%   - Languages that you could use at work, with your level on the CEFR scale: A1 and A2 are
+%     basic, B1 and B2 are independent, C1 and C2 are proficient.
+%   - Your real level today. An interviewer may switch to that language.
+%   - Your native language, if it is not the language of this CV.
+% What to leave out: programming languages, which go in skills.tex.
+%
+% How: the two numbers are the filled and the empty circles. Together they make 6, one for each
+%   CEFR level, so B1 is 3 and 3. End each row with \\, except the last one. Do not use 0: for
+%   C2 or native, delete from \pictofraction to the end of the row.
+\fancysection{cvcolour}{Lan}{guages}
+
+\begin{tabular}{l | ll} % chktex 44
+
+\textbf{French} & B1 & \pictofraction{\faCircle}{cvcolour}{3}{black!30}{3}{\tiny} \\
+\textbf{German} & A2 & \pictofraction{\faCircle}{cvcolour}{2}{black!30}{4}{\tiny}
+
+\end{tabular}

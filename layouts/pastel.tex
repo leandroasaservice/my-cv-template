@@ -1,0 +1,35 @@
+% !TeX root = ../main.tex
+% The sections and their order. To hide a section, put a % in front of its \input line.
+% Keep the % after each \input, and the empty line before \end{center}: without them an
+% extra or missing space shifts the layout.
+
+\thispagestyle{empty}
+
+\begin{center}
+\input{content/contact}%
+
+\end{center}
+
+\setupparacol{}
+\begin{paracol}{2}
+
+% Left column
+\input{content/experience}%
+\vspace{0.5em}
+
+\switchcolumn{}
+
+% Right column
+\input{content/education}%
+\vspace{0.5em}
+
+\input{content/certificates}%
+\vspace{0.5em}
+
+\input{content/languages}%
+
+\input{content/skills}%
+
+\input{content/projects}%
+
+\end{paracol}
