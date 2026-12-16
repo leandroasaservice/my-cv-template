@@ -1,5 +1,6 @@
 <!-- Keep in sync with README.pt-BR.md. -->
-**English** | [Português](README.pt-BR.md)
+[![English](https://img.shields.io/badge/lang-English-blue)](README.md)
+[![Português](https://img.shields.io/badge/lang-Portugu%C3%AAs-lightgrey)](README.pt-BR.md)
 
 # CV template
 
@@ -32,8 +33,8 @@ can read them, also in old commits.
    ```
 
 3. Choose your languages. `content/` has one folder for each: `en-US` and `pt-BR`. If you need
-   only one, delete the other folder, and `README.pt-BR.md` or this file. The commands then build
-   your language by default.
+   only one, delete the other folder, `README.pt-BR.md` or this file, and the badges at the top of
+   the README that you keep. The commands then build your language by default.
 4. Replace the mock data in `content/<language>/`, starting with `contact.tex`. The comments at
    the top of each file explain what to write.
 5. In `.vscode/settings.json`, replace the mock words in the spelling dictionary, such as `Globex`

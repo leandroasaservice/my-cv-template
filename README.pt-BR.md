@@ -1,5 +1,6 @@
 <!-- Keep in sync with README.md. -->
-[English](README.md) | **Português**
+[![English](https://img.shields.io/badge/lang-English-lightgrey)](README.md)
+[![Português](https://img.shields.io/badge/lang-Portugu%C3%AAs-blue)](README.pt-BR.md)
 
 # Modelo de currículo
 
@@ -32,8 +33,9 @@ repositório público qualquer pessoa pode vê-los, inclusive em commits antigos
    ```
 
 3. Escolha os seus idiomas. `content/` tem uma pasta para cada um: `en-US` e `pt-BR`. Se você
-   precisa só do português, apague a pasta `content/en-US` e o `README.md`, e renomeie este arquivo
-   para `README.md`. Os comandos passam a gerar o currículo em português por padrão.
+   precisa só do português, apague a pasta `content/en-US`, o `README.md` e os selos no início deste
+   arquivo, e renomeie este arquivo para `README.md`. Os comandos passam a gerar o currículo em
+   português por padrão.
 4. Substitua os dados fictícios em `content/pt-BR/`, começando por `contact.tex`. Os comentários no
    início de cada arquivo explicam o que escrever. Se mantiver o inglês, faça o mesmo em
    `content/en-US/`.
