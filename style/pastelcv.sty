@@ -190,9 +190,25 @@
 {\color{#3}\rule[\baselineskip]{#1\textwidth}{#2}}\vspace{0.5em}
 }
 
-\newcommand{\cvevent}[5]{{#1} & \textbf{#2}\newline\textsc{#3} $\cdot$ {#4 \color{cvaltcolour} ~\faMapMarker}\newline{\color{black!70}\footnotesize #5}\vspace{1.0em}\\}
+% Small capitals. The Raleway font has none with accents, so those are normal capitals, made
+% smaller. This has the accents of Portuguese, Spanish and French: add more below if you need them.
+\newcommand{\cvsmallcaps}[1]{{\scshape\cvsmallaccents #1}}
+\newcommand{\cvsmallaccent}[3]{% accent, small letter, capital
+\expandafter\def\csname\expandafter\string\csname T1\endcsname\string#1-\string#2\endcsname{%
+{\upshape\fontsize{0.77\dimexpr\f@size pt}{\f@baselineskip}\selectfont#1#3}}}
+\newcommand{\cvsmallaccents}{%
+\cvsmallaccent{\'}{a}{A}\cvsmallaccent{\`}{a}{A}\cvsmallaccent{\^}{a}{A}\cvsmallaccent{\~}{a}{A}%
+\cvsmallaccent{\'}{e}{E}\cvsmallaccent{\`}{e}{E}\cvsmallaccent{\^}{e}{E}\cvsmallaccent{\"}{e}{E}%
+\cvsmallaccent{\'}{i}{I}\cvsmallaccent{\^}{i}{I}\cvsmallaccent{\"}{i}{I}%
+\cvsmallaccent{\'}{\i}{I}\cvsmallaccent{\^}{\i}{I}\cvsmallaccent{\"}{\i}{I}%
+\cvsmallaccent{\'}{o}{O}\cvsmallaccent{\^}{o}{O}\cvsmallaccent{\~}{o}{O}%
+\cvsmallaccent{\'}{u}{U}\cvsmallaccent{\`}{u}{U}\cvsmallaccent{\^}{u}{U}\cvsmallaccent{\"}{u}{U}%
+\cvsmallaccent{\c}{c}{C}\cvsmallaccent{\~}{n}{N}%
+}
 
-\newcommand{\cvdegree}[5]{{#1} & \textbf{#2}\newline\textsc{#3} $\cdot$ {#4 \color{cvaltcolour} {\phantom{i}\footnotesize ~\faUniversity}}\newline{\color{black!70}\scriptsize #5}\vspace{0.5em}\\}
+\newcommand{\cvevent}[5]{{#1} & \textbf{#2}\newline\cvsmallcaps{#3} $\cdot$ {#4 \color{cvaltcolour} ~\faMapMarker}\newline{\color{black!70}\footnotesize #5}\vspace{1.0em}\\}
+
+\newcommand{\cvdegree}[5]{{#1} & \textbf{#2}\newline\cvsmallcaps{#3} $\cdot$ {#4 \color{cvaltcolour} {\phantom{i}\footnotesize ~\faUniversity}}\newline{\color{black!70}\scriptsize #5}\vspace{0.5em}\\}
 
 
 % -----------------------------------------------------------------------------------
@@ -254,7 +270,7 @@
 }
 
 \newcommand{\jobdescription}[1]{%
-{\color{cvcolour} \textsc{#1}}\\[0.5em]%
+{\color{cvcolour} \cvsmallcaps{#1}}\\[0.5em]%
 }
 
 \newcommand{\adressline}[1]{%

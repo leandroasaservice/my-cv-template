@@ -14,10 +14,17 @@
   // Spelling and grammar, checked offline by LTeX+. `task spell` reads these settings
   // too. Keep each comment on its own line, or `task spell` cannot read this file.
   "ltex.enabled": ["latex"],
+  // The language of the files that do not start with "% LTeX: language=...".
   "ltex.language": "en-US",
-  // Words that are not in the dictionary, such as employers and products.
+  // Words that are not in the dictionary, such as employers and products. Each language has
+  // its own list.
   "ltex.dictionary": {
-    "en-US": ["Globex", "Initech"]
+    "en-US": ["Globex", "Initech"],
+    "pt-BR": ["Example", "Globex", "Initech", "Labs", "Terraform"]
+  },
+  "ltex.disabledRules": {
+    // It wants a decimal comma in the bar lengths of \skill, where LaTeX needs a point.
+    "pt-BR": ["DECIMAL_COMMA"]
   },
   // Save words and rules added through VS Code's quick fixes in this file, where
   // `task spell` can read them, not in separate files.

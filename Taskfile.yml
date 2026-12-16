@@ -12,41 +12,48 @@ tasks:
     cmd: git config core.hooksPath .githooks
 
   build:
-    desc: Lint, spell-check, then build build/main.pdf, or build/main-ats.pdf with LAYOUT=ats
+    desc: Lint, spell-check, then build build/main.pdf. Options are LAYOUT=ats and CV_LANG=pt-BR
     cmds:
       - task: lint
       - task: spell
       - task: pdf
 
-  # Only the LaTeX step. `check` uses it so that commits and GitHub can run the
-  # slower spelling check separately.
+  # Only the LaTeX step.
   pdf:
     internal: true
     cmd: latexmk
     env:
       CV_LAYOUT: '{{.LAYOUT | default "pastel"}}'
+      CV_LANG: '{{.CV_LANG}}' # If empty, .latexmkrc chooses.
 
   lint:
     desc: Check the LaTeX with ChkTeX
     # Same options as .vscode/settings.json.
-    cmd: chktex -wall -n22 -n30 -e16 -q -v1 -I0 -l .chktexrc main.tex layouts/*.tex content/*.tex
+    cmd: chktex -wall -n22 -n30 -e16 -q -v1 -I0 -l .chktexrc main.tex layouts/*.tex content/*/*.tex
 
   check:
-    desc: Lint, build both layouts, and confirm each is one page
+    desc: Lint, build both layouts in every language, and confirm each is one page
     cmds:
       - task: lint
-      - task: pdf
-        vars: { LAYOUT: pastel }
-      - task: pdf
-        vars: { LAYOUT: ats }
+      # It does not run the slower spelling check, so that commits and GitHub can run it
+      # separately.
       - cmd: |
-          for name in main main-ats; do
-            if ! grep -q '(1 page,' "build/$name.log"; then
-              echo "The CV in build/$name.pdf is not exactly one page."
-              exit 1
-            fi
+          for dir in content/*/; do
+            lang=$(basename "$dir")
+            for layout in pastel ats; do
+              CV_LANG=$lang CV_LAYOUT=$layout latexmk || exit 1
+
+              # The same names as in .latexmkrc.
+              name=main
+              if [ "$layout" != pastel ]; then name="$name-$layout"; fi
+              if [ "$lang" != en-US ]; then name="$name-$lang"; fi
+              if ! grep -q '(1 page,' "build/$name.log"; then
+                echo "The CV in build/$name.pdf is not exactly one page."
+                exit 1
+              fi
+            done
           done
-          echo "OK: lint passed, both layouts built, one page each."
+          echo "OK: lint passed, both layouts built in every language, one page each."
         silent: true
 
   spell:

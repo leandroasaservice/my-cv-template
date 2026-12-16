@@ -1,0 +1,14 @@
+% The language of the CV, for hyphenation and for the language setting of the PDF. Used by
+% both layouts. The option is the name of a folder in content/.
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{cvlang}[2026/12/16 The language of the CV]
+
+% To add a language, add a line with its name in babel.
+\DeclareOption{en-US}{\PassOptionsToPackage{american}{babel}}
+\DeclareOption{pt-BR}{\PassOptionsToPackage{brazilian}{babel}}
+\DeclareOption*{\PackageError{cvlang}{Unknown language '\CurrentOption'}{Add it to style/cvlang.sty.}}
+\ProcessOptions\relax
+
+% Without shorthands=off, a " in the text is a command in some languages.
+\RequirePackage[shorthands=off]{babel}
+\hypersetup{pdflang=\cvlang}

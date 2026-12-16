@@ -42,14 +42,13 @@ jobs:
 #       - name: Publish the PDFs
 #         run: |
 #           # Name the PDFs after the version, without the company part, because recruiters
-#           # see it: v2027.01.1-acme gives cv_jane_doe-v2027-01-1.pdf, and
-#           # cv_jane_doe-v2027-01-1-ats.pdf for the ats layout.
+#           # see it: v2027.01.1-acme gives cv_jane_doe-v2027-01-1.pdf. The other layouts and
+#           # languages end in -ats, -pt-BR and -ats-pt-BR.
 #           name="cv_jane_doe-$(echo "${VERSION%%-*}" | tr . -)"
-#           mv main.pdf "$name.pdf"
-#           mv main-ats.pdf "$name-ats.pdf"
+#           for pdf in main*.pdf; do mv "$pdf" "$name${pdf#main}"; done
 
 #           if gh release view "$VERSION" >/dev/null 2>&1; then
-#             gh release upload "$VERSION" "$name.pdf" "$name-ats.pdf" --clobber
+#             gh release upload "$VERSION" "$name"*.pdf --clobber
 #             exit
 #           fi
 
@@ -60,6 +59,6 @@ jobs:
 #           if [ "$type" = tag ]; then
 #             notes=$(gh api "repos/$GH_REPO/git/tags/$sha" --jq .message)
 #           fi
-#           gh release create "$VERSION" "$name.pdf" "$name-ats.pdf" --verify-tag \
+#           gh release create "$VERSION" "$name"*.pdf --verify-tag \
 #             --title "$VERSION" --notes "$notes"
 # --- PRIVATE REPO ONLY: end ---

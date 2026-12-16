@@ -1,0 +1,28 @@
+% LTeX: language=pt-BR
+% CERTIFICADOS: provas do que você sabe, além da sua formação. Nos dois layouts.
+%
+% O que escrever:
+%   - Em primeiro lugar, certificações profissionais, que você obtém ao passar em uma prova:
+%     nuvem, segurança, redes, gestão de projetos, contabilidade, idiomas.
+%   - Depois, cursos, gratuitos ou pagos, mas somente se forem relevantes para a vaga e se você
+%     recebeu um certificado. Um curso longo diz mais do que cinco curtos.
+%   - Certificações vencidas, se quiser: elas ainda mostram o que você aprendeu. Você decide.
+% O que deixar de fora: graduação e pós-graduação, que ficam em education.tex, e certificações
+% de nível básico quando você tem um nível mais alto da mesma certificação.
+%
+% Como: \cert{ano}{nome}{url}
+%   Ordene por ano, do mais recente para o mais antigo, porque o layout ats agrupa por ano.
+%   Use o nome oficial, sem traduzir, e o link público onde qualquer pessoa possa verificar.
+%   Escreva \# em vez de # dentro da URL.
+\cvheading{Cer}{tificados e Cursos}{Certificações e Cursos}
+\begin{cvcerts}
+% Os nomes abaixo estão em inglês, então a ortografia é verificada em inglês. Se os seus estiverem
+% em português, apague a próxima linha.
+% LTeX: language=en-US
+\cert{2024}{Example Cloud Architect Professional}{https://example.com/certificates/00000000-0000-0000-0000-000000000001}
+\cert{2023}{Example Cloud Developer Associate}{https://example.com/certificates/00000000-0000-0000-0000-000000000002\#verify}
+\cert{2021}{Example Container Administrator}{https://example.com/certificates/00000000-0000-0000-0000-000000000003}
+\cert{2021}{Example Web Accessibility Specialist}{https://example.com/certificates/00000000-0000-0000-0000-000000000004}
+\cert{2019}{Example Agile Foundations}{https://example.com/certificates/00000000-0000-0000-0000-000000000005}
+\cert{2017}{Example Online Course on Databases}{https://example.com/courses/00000000-0000-0000-0000-000000000006}
+\end{cvcerts}

@@ -44,8 +44,8 @@ install_ltex() {
     tar -xzf ltex.tar.gz -C "$tools/ltex" --strip-components=2
 
     # LTeX+ loads the spelling of every language it finds, which is almost half of its
-    # running time. Keep English, for the CV, and Portuguese, Spanish and Catalan, because it
-    # doesn't start without them. If your CV is in another language, keep its files too.
+    # running time. Keep English and Portuguese, for the CV, and Spanish and Catalan, because
+    # it doesn't start without them. If your CV is in another language, keep its files too.
     find "$tools/ltex/lib" \( -name 'language-*' -o -name '*-dict*' -o -name 'hanlp-*' \
         -o -name 'lucene-gosen-*' -o -name 'morfologik-ukrainian-*' \) \
         ! -name 'language-detector-*' \

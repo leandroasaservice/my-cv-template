@@ -1,0 +1,24 @@
+% LTeX: language=pt-BR
+% FORMAÇÃO ACADÊMICA: somente educação formal, com o nível mais alto primeiro. Nos dois layouts.
+%
+% O que escrever:
+%   - Cursos de universidade, faculdade ou escola técnica: doutorado, mestrado, especialização,
+%     bacharelado, licenciatura, tecnólogo ou curso técnico. Inclua o ensino médio somente se
+%     não tiver nada depois dele.
+%   - Um curso que você ainda não terminou, com o ano previsto para a conclusão.
+%   - De um a três pontos que ajudem na vaga: seu trabalho de conclusão, pesquisa, monitoria,
+%     prêmios. Com anos de experiência, basta o curso.
+% O que deixar de fora: cursos on-line, bootcamps e certificações. Eles ficam em certificates.tex.
+%
+% Como: \cvdegree{ano}{curso}{grau}{instituição}{pontos}
+%   O ano é o da conclusão. Repita \cvdegree para cada curso.
+\cvheading{Form}{ação}{Formação Acadêmica}
+\begin{cvdegrees}
+\cvdegree{2018}{Engenharia de Software}{Mestrado}{Example Institute}{%
+\point{Estudei em tempo parcial enquanto trabalhava, com foco em testes de sistemas de grande porte.}
+}
+\cvdegree{2015}{Ciência da Computação}{Bacharelado}{Example University}{%
+\point{Organizei a competição anual de programação e ministrei um curso introdutório para calouros.}
+\point{No meu \href{https://example.com/thesis.pdf}{trabalho de conclusão}, comparei três métodos para planejar a rota de entrega mais curta para uma frota de bicicletas.}
+}
+\end{cvdegrees}

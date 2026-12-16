@@ -10,5 +10,8 @@ figureversions fontaxes fontname ly1 mweights
 # Layout and drawing
 enumitem float paracol pgf smartdiagram tikz-3dplot titlesec xcolor
 
+# Hyphenation for each language in content/
+babel-english babel-portuges hyphen-portuguese
+
 # Input encoding utf8x, and helpers
 ucs xkeyval xstring

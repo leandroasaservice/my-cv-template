@@ -1,0 +1,30 @@
+% LTeX: language=pt-BR
+% CONTATO: quem você é e como falar com você. Nos dois layouts.
+%
+% Tudo em content/ é fictício: a pessoa, as empresas e os links foram inventados.
+%
+% O que escrever:
+%   - O cargo que você quer, com as palavras que as vagas usam.
+%   - Um e-mail com aparência profissional e um telefone com o código do país e o DDD.
+%   - Sua cidade, estado e país. Ninguém precisa do seu endereço completo nesta etapa.
+%   - Um ou dois perfis que você mantém atualizados: LinkedIn, GitHub, um portfólio, ORCID.
+% O que deixar de fora: números de documentos, como CPF e RG. Também foto, idade e estado
+% civil, a não ser que as empresas do seu país esperem por isso.
+%
+% Como: não use vírgula dentro de um item de \headersymbols, porque a vírgula separa os itens.
+\headername{Jane}{Doe}
+
+\jobdescription{Engenheira de Software Sênior}
+
+\getgreyishblackfont{}
+
+{
+\small
+\headersymbols{,
+ \faAt/\protect\url{jane.doe@example.com},
+ \faMapMarker/Springfield (EUA),
+ \faPhone/ (+1) 202-555-0143,% chktex 8
+ \faLinkedin/\cvprofile{https://www.linkedin.com/in/jane-doe-example/}{jane-doe-example},
+ \faGithub/\cvprofile{https://github.com/jane-doe-example}{jane-doe-example}
+ }
+}

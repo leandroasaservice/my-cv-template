@@ -3,13 +3,16 @@
 %   ats     one plain column, for applicant tracking systems.
 %
 % Choose one when building: `task build LAYOUT=ats`, or `CV_LAYOUT=ats latexmk`.
+% Choose the language in the same way: `task build CV_LANG=pt-BR`, or `CV_LANG=pt-BR latexmk`.
 %
-% The text lives in content/. Each layout has its look in style/<layout>cv.cls, and the
+% The text lives in content/<language>/. Each layout has its look in style/<layout>cv.cls, and the
 % order of its sections in layouts/<layout>.tex.
 
 \providecommand{\cvlayout}{pastel} % .latexmkrc sets this from CV_LAYOUT
+\providecommand{\cvlang}{en-US} % .latexmkrc sets this from CV_LANG
 
 \documentclass{\cvlayout cv} % chktex 1
+\usepackage[\cvlang]{cvlang}
 
 \begin{document}
 \input{layouts/\cvlayout}

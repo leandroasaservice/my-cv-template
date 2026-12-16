@@ -1,0 +1,23 @@
+% LTeX: language=pt-BR
+% IDIOMAS: os idiomas que você fala, além do idioma deste currículo. Somente no layout pastel:
+% faça a mesma mudança em ats-additional.tex.
+%
+% O que escrever:
+%   - Idiomas que você poderia usar no trabalho, com o seu nível na escala CEFR: A1 e A2 são
+%     básicos, B1 e B2 são independentes, C1 e C2 são proficientes.
+%   - Seu nível real hoje. Quem entrevista pode passar a falar nesse idioma.
+%   - Seu idioma nativo, se não for o idioma deste currículo.
+% O que deixar de fora: linguagens de programação, que ficam em skills.tex.
+%
+% Como: os dois números são os círculos cheios e os vazios. Juntos eles somam 6, um para cada
+%   nível do CEFR, então B1 é 3 e 3. Termine cada linha com \\, exceto a última. Não use 0: para
+%   C2 ou nativo, apague de \pictofraction até o fim da linha, mas mantenha o \\.
+\fancysection{cvcolour}{Idi}{omas}
+
+\begin{tabular}{l | ll} % chktex 44
+
+\textbf{Inglês} & \multicolumn{2}{l}{Nativo} \\
+\textbf{Francês} & B1 & \pictofraction{\faCircle}{cvcolour}{3}{black!30}{3}{\tiny} \\
+\textbf{Alemão} & A2 & \pictofraction{\faCircle}{cvcolour}{2}{black!30}{4}{\tiny}
+
+\end{tabular}
